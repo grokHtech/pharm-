@@ -1,0 +1,90 @@
+/* Dashboard Styles */
+
+.dashboard-container {
+  padding: 20px;
+}
+
+.stats-card {
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stats-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.stats-card .card-body {
+  padding: 20px;
+}
+
+.stats-card .display-4 {
+  font-weight: bold;
+  margin: 10px 0 0 0;
+}
+
+.card {
+  border-radius: 8px;
+  border: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+  border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+  font-weight: 600;
+  padding: 15px;
+}
+
+.table-sm th {
+  background-color: #f8f9fa;
+  font-weight: 600;
+  color: #333;
+  border-bottom: 2px solid #dee2e6;
+}
+
+.table-sm td {
+  vertical-align: middle;
+  padding: 10px 12px;
+}
+
+.table-sm tbody tr:hover {
+  background-color: #f9f9f9;
+}
+
+.badge {
+  font-size: 12px;
+  padding: 6px 10px;
+  font-weight: 500;
+}
+
+.low-stock-alert {
+  background-color: #fff3cd;
+  border-left: 4px solid #4b4a4a;
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.quick-action-button {
+  margin: 5px;
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.quick-action-button:hover {
+  transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+  .stats-card {
+    margin-bottom: 15px;
+  }
+  
+  .card {
+    margin-bottom: 15px;
+  }
+}

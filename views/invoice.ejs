@@ -1,0 +1,60 @@
+
+<%- include('partials/header', { rates: rates, currency: invoice.currency || 'NGN' }) %>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div class="d-flex align-items-center">
+    <% if (settings && settings.logoUrl) { %>
+      <img src="<%= settings.logoUrl %>" alt="logo" style="height:60px;margin-right:12px" />
+    <% } %>
+    <div>
+      <h2><%= settings && settings.companyName ? settings.companyName : 'Company' %></h2>
+      <div><%= settings && settings.address ? settings.address : '' %></div>
+      <div>Email: <%= settings && settings.email ? settings.email : '' %></div>
+    </div>
+  </div>
+  <div>
+    <h4>Invoice</h4>
+    <div>ID: <strong><%= invoice.id %></strong></div>
+    <div>Date: <%= new Date(invoice.createdAt).toLocaleString() %></div>
+  </div>
+</div>
+
+<div class="mb-3">
+  <strong>Payment terms:</strong> Payment due on receipt. Methods accepted: Cash, Transfer.
+</div>
+
+<table class="table mt-3">
+  <thead><tr><th>Product</th><th>Qty</th><th>Price (NGN)</th><th>Line (NGN)</th></tr></thead>
+  <tbody>
+    <% invoice.items.forEach(item=>{ %>
+      <tr>
+        <td><%= item.name || item.id %></td>
+        <td><%= item.qty %></td>
+        <td><%= Number(item.priceNGN).toFixed(2) %></td>
+        <td><%= (Number(item.priceNGN) * Number(item.qty)).toFixed(2) %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<div class="mt-3">
+  <strong>Total (NGN):</strong> <%= Number(invoice.totalNGN).toFixed(2) %>
+</div>
+
+  <div class="mt-3">
+  <h5>Converted totals</h5>
+  <ul>
+    <% for (const code of Object.keys(rates.rates)) { %>
+      <% const conv = (Number(invoice.totalNGN) / (rates.rates[code] || 1)).toFixed(2); %>
+      <li><strong><%= code %>:</strong> <%= new Intl.NumberFormat(undefined, { style: 'currency', currency: code }).format(conv) %></li>
+    <% } %>
+  </ul>
+</div>
+
+<div class="mt-3">
+  <button class="btn btn-outline-secondary" onclick="window.print()">Print</button>
+</div>
+
+</div>
+</body>
+</html>

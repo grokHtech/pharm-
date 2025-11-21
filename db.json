@@ -1,0 +1,181 @@
+{
+  "products": [
+    {
+      "id": "a2c1c9f6-e9de-4231-9b6b-9dfc245d18d9",
+      "name": "Amoxicillin 500mg",
+      "price": 1500,
+      "quantity": 51
+    },
+    {
+      "id": "26c064a2-568e-4ac9-bb8b-02192b4d0ef4",
+      "name": "Cough Syrup 100ml",
+      "price": 800,
+      "quantity": 35
+    },
+    {
+      "id": "a852d92e-1965-4574-abc0-7ed861318972",
+      "name": "Paracetamol",
+      "price": 5000,
+      "quantity": 25
+    },
+    {
+      "id": "779e429f-c845-4241-9fd1-e83451fba7b0",
+      "name": "Folic Acid",
+      "price": 1000,
+      "quantity": 18
+    },
+    {
+      "id": "18542758-d6e9-41fa-827f-339bccac11d7",
+      "name": "Folic Acid",
+      "price": 5000,
+      "quantity": 8
+    }
+  ],
+  "invoices": [
+    {
+      "id": "b81310e5-9ea5-462c-a3d6-68645a40fc78",
+      "createdAt": "2025-11-15T18:18:13.900Z",
+      "items": [
+        {
+          "id": "a2c1c9f6-e9de-4231-9b6b-9dfc245d18d9",
+          "name": "Amoxicillin 500mg",
+          "qty": 3,
+          "priceNGN": 1500
+        },
+        {
+          "id": "26c064a2-568e-4ac9-bb8b-02192b4d0ef4",
+          "name": "Cough Syrup 100ml",
+          "qty": 2,
+          "priceNGN": 800
+        },
+        {
+          "id": "a852d92e-1965-4574-abc0-7ed861318972",
+          "name": "Paracetamol",
+          "qty": 3,
+          "priceNGN": 5000
+        }
+      ],
+      "currency": "NGN",
+      "totalNGN": 21100
+    },
+    {
+      "id": "cf140bb7-34b5-4712-881e-468e64e002e7",
+      "createdAt": "2025-11-16T20:44:38.235Z",
+      "items": [
+        {
+          "id": "a2c1c9f6-e9de-4231-9b6b-9dfc245d18d9",
+          "name": "Amoxicillin 500mg",
+          "qty": 6,
+          "priceNGN": 1500
+        },
+        {
+          "id": "26c064a2-568e-4ac9-bb8b-02192b4d0ef4",
+          "name": "Cough Syrup 100ml",
+          "qty": 3,
+          "priceNGN": 800
+        },
+        {
+          "id": "a852d92e-1965-4574-abc0-7ed861318972",
+          "name": "Paracetamol",
+          "qty": 2,
+          "priceNGN": 5000
+        },
+        {
+          "id": "779e429f-c845-4241-9fd1-e83451fba7b0",
+          "name": "Folic Acid",
+          "qty": 2,
+          "priceNGN": 1000
+        },
+        {
+          "id": "18542758-d6e9-41fa-827f-339bccac11d7",
+          "name": "Folic Acid",
+          "qty": 2,
+          "priceNGN": 5000
+        }
+      ],
+      "currency": "NGN",
+      "totalNGN": 33400
+    }
+  ],
+  "users": [
+    {
+      "id": "0b330b90-83c3-4c11-a378-050fdb87a31d",
+      "username": "admin",
+      "passwordHash": "$2b$10$g66QfoGN8ZaSyOKB0r2E8OK6NiT6p2d/UVH/muDkmyXbsOjQoXPMu"
+    }
+  ],
+  "inventoryMovements": [
+    {
+      "id": "98f73988-75ed-4fc3-853a-caca6e14cab0",
+      "productId": "a2c1c9f6-e9de-4231-9b6b-9dfc245d18d9",
+      "type": "OUT",
+      "qty": 3,
+      "reason": "sale",
+      "createdAt": "2025-11-15T18:18:13.900Z",
+      "resultingQty": 57
+    },
+    {
+      "id": "f7aa6288-b733-4296-bee6-7c4d0db0832d",
+      "productId": "26c064a2-568e-4ac9-bb8b-02192b4d0ef4",
+      "type": "OUT",
+      "qty": 2,
+      "reason": "sale",
+      "createdAt": "2025-11-15T18:18:13.900Z",
+      "resultingQty": 38
+    },
+    {
+      "id": "626f967c-9d49-49be-a84e-5b477ca1498c",
+      "productId": "a852d92e-1965-4574-abc0-7ed861318972",
+      "type": "OUT",
+      "qty": 3,
+      "reason": "sale",
+      "createdAt": "2025-11-15T18:18:13.900Z",
+      "resultingQty": 27
+    },
+    {
+      "id": "aeb89ef7-dfb9-4dd2-8c7b-ed804819441c",
+      "productId": "a2c1c9f6-e9de-4231-9b6b-9dfc245d18d9",
+      "type": "OUT",
+      "qty": 6,
+      "reason": "sale",
+      "createdAt": "2025-11-16T20:44:38.263Z",
+      "resultingQty": 51
+    },
+    {
+      "id": "6e45dd88-c8bb-4706-bee2-d6be7b04db04",
+      "productId": "26c064a2-568e-4ac9-bb8b-02192b4d0ef4",
+      "type": "OUT",
+      "qty": 3,
+      "reason": "sale",
+      "createdAt": "2025-11-16T20:44:38.263Z",
+      "resultingQty": 35
+    },
+    {
+      "id": "9a3005ac-733e-4774-a2f9-29f8c2000008",
+      "productId": "a852d92e-1965-4574-abc0-7ed861318972",
+      "type": "OUT",
+      "qty": 2,
+      "reason": "sale",
+      "createdAt": "2025-11-16T20:44:38.263Z",
+      "resultingQty": 25
+    },
+    {
+      "id": "7f5e5b80-fdb3-4dcb-ad9e-3e516c2c4105",
+      "productId": "779e429f-c845-4241-9fd1-e83451fba7b0",
+      "type": "OUT",
+      "qty": 2,
+      "reason": "sale",
+      "createdAt": "2025-11-16T20:44:38.263Z",
+      "resultingQty": 18
+    },
+    {
+      "id": "76d9628a-1744-499e-8b4d-211bd2cfa697",
+      "productId": "18542758-d6e9-41fa-827f-339bccac11d7",
+      "type": "OUT",
+      "qty": 2,
+      "reason": "sale",
+      "createdAt": "2025-11-16T20:44:38.263Z",
+      "resultingQty": 8
+    }
+  ]
+}

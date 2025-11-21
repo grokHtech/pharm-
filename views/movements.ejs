@@ -1,0 +1,83 @@
+
+<%- include('partials/header', { rates: rates, currency: currency }) %>
+
+<h1>Inventory Movements</h1>
+
+<form id="movementsFilterForm" method="get" class="row g-2 mb-3 align-items-end">
+  <div class="col-auto">
+    <label class="form-label">Product</label>
+    <select name="productId" class="form-select">
+      <option value="">All</option>
+      <% products.forEach(p=>{ %>
+        <option value="<%= p.id %>" <%= filters && filters.productId===p.id ? 'selected' : '' %>><%= p.name %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="col-auto">
+    <label class="form-label">Type</label>
+    <select name="type" class="form-select">
+      <option value="">All</option>
+      <option value="IN" <%= filters && filters.type==='IN' ? 'selected' : '' %>>IN</option>
+      <option value="OUT" <%= filters && filters.type==='OUT' ? 'selected' : '' %>>OUT</option>
+    </select>
+  </div>
+  <div class="col-auto">
+    <label class="form-label">From</label>
+    <input type="date" name="from" class="form-control" value="<%= filters && filters.from ? filters.from : '' %>" />
+  </div>
+  <div class="col-auto">
+    <label class="form-label">To</label>
+    <input type="date" name="to" class="form-control" value="<%= filters && filters.to ? filters.to : '' %>" />
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-primary">Filter</button>
+    <a class="btn btn-outline-secondary ms-1" href="/movements">Clear</a>
+  </div>
+</form>
+</form>
+
+<table class="table table-sm table-striped" id="movementsTable">
+  <thead>
+    <tr><th>When</th><th>Product</th><th>Type</th><th>Qty</th><th>Reason</th><th>Resulting Qty</th></tr>
+  </thead>
+  <tbody>
+    <% movements.forEach(m=>{ 
+         const prod = products.find(p => p.id === m.productId);
+    %>
+      <tr>
+        <td><%= new Date(m.createdAt).toLocaleString() %></td>
+        <td><%= prod ? prod.name : m.productId %></td>
+        <td><%= m.type %></td>
+        <td><%= m.qty %></td>
+        <td><%= m.reason || '' %></td>
+        <td><%= m.resultingQty %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<script src="/js/movements.js"></script>
+<script>
+  // bootstrap initial data for live filter
+  (function(){
+    const products = <%- JSON.stringify(products) %>;
+    // wire live behavior
+    if (window.wireMovementsLive) window.wireMovementsLive(products);
+  })();
+</script>
+    %>
+      <tr>
+        <td><%= new Date(m.createdAt).toLocaleString() %></td>
+        <td><%= prod ? prod.name : m.productId %></td>
+        <td><%= m.type %></td>
+        <td><%= m.qty %></td>
+        <td><%= m.reason || '' %></td>
+        <td><%= m.resultingQty %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+</div>
+</body>
+</html>

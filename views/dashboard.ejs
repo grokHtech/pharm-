@@ -1,0 +1,125 @@
+<%- include('partials/header', { rates: rates, currency: currency }) %>
+
+<div class="container-fluid mt-4">
+  <h1 class="mb-4">Dashboard</h1>
+
+  <!-- Stats Row -->
+  <div class="row mb-4">
+    <div class="col-md-3">
+      <div class="card text-white bg-primary">
+        <div class="card-body">
+          <h5 class="card-title">Total Products</h5>
+          <p class="card-text display-4"><%= products.length %></p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-white bg-success">
+        <div class="card-body">
+          <h5 class="card-title">Total Invoices</h5>
+          <p class="card-text display-4"><%= invoices.length %></p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-white bg-warning">
+        <div class="card-body">
+          <h5 class="card-title">Total Stock (Units)</h5>
+          <p class="card-text display-4"><%= products.reduce((sum, p) => sum + (p.quantity || 0), 0) %></p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-white bg-info">
+        <div class="card-body">
+          <h5 class="card-title">Inventory Value</h5>
+          <p class="card-text"><%= ((products.reduce((sum, p) => sum + (p.price * p.quantity), 0) / rates.rates[currency]).toFixed(2)) %> <%= currency %></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Invoices -->
+  <div class="row mb-4">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header bg-dark text-white">
+          <h5>Recent Invoices</h5>
+        </div>
+        <div class="card-body">
+          <% if (invoices.length > 0) { %>
+            <table class="table table-sm">
+              <thead>
+                <tr><th>Invoice #</th><th>Total (<%= currency %>)</th><th>Date</th></tr>
+              </thead>
+              <tbody>
+                <% invoices.slice(-5).reverse().forEach(inv => { %>
+                  <tr>
+                    <td><a href="/invoice/<%= inv.id %>" target="_blank"><%= inv.id.substring(0, 8) %></a></td>
+                    <td><%= ((inv.total || 0) / rates.rates[currency]).toFixed(2) %></td>
+                    <td><%= new Date(inv.createdAt).toLocaleDateString() %></td>
+                  </tr>
+                <% }); %>
+              </tbody>
+            </table>
+          <% } else { %>
+            <p class="text-muted">No invoices yet.</p>
+          <% } %>
+        </div>
+      </div>
+    </div>
+
+    <!-- Low Stock Alert -->
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header bg-danger text-white">
+          <h5>Low Stock Alert</h5>
+        </div>
+        <div class="card-body">
+          <% const lowStock = products.filter(p => p.quantity < 5); %>
+          <% if (lowStock.length > 0) { %>
+            <table class="table table-sm">
+              <thead>
+                <tr><th>Product</th><th>Current Stock</th></tr>
+              </thead>
+              <tbody>
+                <% lowStock.forEach(p => { %>
+                  <tr>
+                    <td><%= p.name %></td>
+                    <td><strong><%= p.quantity %></strong> units</td>
+                  </tr>
+                <% }); %>
+              </tbody>
+            </table>
+          <% } else { %>
+            <p class="text-success">✓ All products have adequate stock.</p>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="row">
+    <div class="col-md-12">
+      <div class="card">
+        <div class="card-header bg-secondary text-white">
+          <h5>Quick Actions</h5>
+        </div>
+        <div class="card-body">
+          <a href="/inventory" class="btn btn-primary">Go to Inventory</a>
+          <a href="/billing" class="btn btn-success">Go to Billing</a>
+          <a href="/movements" class="btn btn-info">View Movements</a>
+          <a href="/invoices" class="btn btn-warning">View Invoices</a>
+          <a href="/admin" class="btn btn-danger">Admin Panel</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/js/dashboard.js"></script>
+
+</div>
+</body>
+</html>

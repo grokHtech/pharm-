@@ -1,0 +1,22 @@
+<%- include('partials/header', { rates: rates, currency: currency }) %>
+
+<h1>Invoices</h1>
+
+<table class="table table-hover">
+  <thead><tr><th>ID</th><th>Date</th><th>Currency</th><th>Total (NGN)</th><th>Actions</th></tr></thead>
+  <tbody>
+    <% invoices.forEach(inv=>{ %>
+      <tr>
+        <td><%= inv.id %></td>
+        <td><%= new Date(inv.createdAt).toLocaleString() %></td>
+        <td><%= inv.currency %></td>
+        <td><%= inv.totalNGN %></td>
+        <td><a class="btn btn-sm btn-outline-primary" href="/invoice/<%= inv.id %>">View</a></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+</div>
+</body>
+</html>

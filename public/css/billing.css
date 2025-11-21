@@ -1,0 +1,180 @@
+/* Billing & Point of Sale Styles */
+
+.billing-container {
+  padding: 20px;
+  background-color: #f8f9fa;
+}
+
+.card {
+  border-radius: 8px;
+  border: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+  border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+  font-weight: 600;
+  padding: 15px;
+}
+
+.table {
+  margin-bottom: 0;
+}
+
+.table thead {
+  position: sticky;
+  top: 0;
+  background-color: #f8f9fa;
+  z-index: 10;
+}
+
+.table th {
+  background-color: #e9ecef;
+  font-weight: 600;
+  color: #333;
+  border-bottom: 2px solid #dee2e6;
+  padding: 12px;
+}
+
+.table td {
+  vertical-align: middle;
+  padding: 12px;
+}
+
+.table tbody tr:hover {
+  background-color: #f1f3f5;
+  transition: background-color 0.2s;
+}
+
+.sticky-top {
+  position: sticky;
+  top: 20px;
+  z-index: 100;
+}
+
+.card-body {
+  padding: 15px;
+}
+
+.card-footer {
+  background-color: #f8f9fa;
+  border-top: 1px solid #dee2e6;
+  padding: 15px;
+}
+
+#cart {
+  min-height: 100px;
+}
+
+.cart-item {
+  background-color: #f8f9fa;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  border-left: 4px solid #0d6efd;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cart-item-info h6 {
+  margin: 0;
+  font-weight: 600;
+}
+
+.cart-item-info small {
+  color: #6c757d;
+}
+
+.cart-item-controls {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.cart-item-controls input {
+  width: 50px;
+  padding: 4px 8px;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.remove-item-btn {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background-color 0.2s;
+}
+
+.remove-item-btn:hover {
+  background-color: #c82333;
+}
+
+.btn-lg {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.form-select-sm {
+  border-radius: 4px;
+  border: 1px solid #dee2e6;
+}
+
+.text-success {
+  color: #198754 !important;
+}
+
+#total {
+  font-weight: bold;
+  color: #198754;
+}
+
+#subtotal {
+  font-weight: bold;
+}
+
+@media (max-width: 768px) {
+  .sticky-top {
+    position: static;
+    top: auto;
+    margin-top: 20px;
+  }
+  
+  .card-body {
+    max-height: none !important;
+    overflow-y: visible !important;
+  }
+  
+  .cart-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .cart-item-controls {
+    margin-top: 10px;
+    width: 100%;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .btn,
+  .form-select,
+  .form-label {
+    display: none;
+  }
+  
+  .card {
+    box-shadow: none;
+    border: 1px solid #dee2e6;
+  }
+  
+  .cart-item {
+    page-break-inside: avoid;
+  }
+}

@@ -1,0 +1,29 @@
+<%- include('partials/header', { rates: rates, currency: 'NGN' }) %>
+
+<h1>Settings</h1>
+
+<form method="post" action="/admin/settings" class="row g-3">
+  <div class="col-md-6">
+    <label class="form-label">Company Name</label>
+    <input name="companyName" class="form-control" value="<%= settings.companyName %>" />
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Email</label>
+    <input name="email" class="form-control" value="<%= settings.email %>" />
+  </div>
+  <div class="col-12">
+    <label class="form-label">Address</label>
+    <textarea name="address" class="form-control"><%= settings.address %></textarea>
+  </div>
+  <div class="col-md-8">
+    <label class="form-label">Logo URL</label>
+    <input name="logoUrl" class="form-control" value="<%= settings.logoUrl %>" />
+  </div>
+  <div class="col-md-4 d-flex align-items-end">
+    <button class="btn btn-primary">Save</button>
+  </div>
+</form>
+
+</div>
+</body>
+</html>
